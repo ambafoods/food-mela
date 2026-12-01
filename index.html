@@ -327,6 +327,19 @@
     .info { flex: 1; min-width: 0; }
     .name-en { font-weight: 700; font-size: 17px; color: var(--text); line-height: 1.3; }
     .name-gu { color: var(--muted); font-size: 14px; margin-top: 3px; }
+    .jain-available-pill {
+      display: inline-flex;
+      align-items: center;
+      margin-top: 7px;
+      padding: 4px 9px;
+      background: #ECFDF3;
+      color: #15803D;
+      border: 1px solid #BBF7D0;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      line-height: 1.2;
+    }
 
     .variant-selector-title {
       font-size: 12px;
@@ -793,11 +806,7 @@
     var centre = document.getElementById('fSubCenter').value;
     var group = document.getElementById('fGroup').value;
     var r = resolvePickup(centre, group);
-    if (!r || (!r.headquarters && !group)) {
-      note.innerHTML = '';
-      note.hidden = true;
-      return;
-    }
+    if (!r) { note.innerHTML = ''; note.hidden = true; return; }
     if (r.headquarters) {
       note.innerHTML =
         '<span class="pn-gu guj">તમારે કૂપન <b>' + escapeHtml(HEADQUARTERS_PICKUP_GU) + '</b> ખાતેથી લેવાના રહેશે.</span>' +
@@ -931,6 +940,9 @@
           if (!selectedVariantMap[p.prodKey] && p.variants.length > 0) {
             selectedVariantMap[p.prodKey] = p.variants[0].key;
           }
+          p.jainAvailable = p.variants.length > 0 && p.variants.every(function (v) {
+            return v.jainAvailable === true;
+          });
           return p;
         })
       };
@@ -1079,6 +1091,7 @@
                 '<div class="info">' +
                   '<div class="name-en">' + escapeHtml(p.english) + '</div>' +
                   (p.gujarati ? '<div class="name-gu guj">' + escapeHtml(p.gujarati) + '</div>' : '') +
+                  (p.jainAvailable ? '<span class="jain-available-pill">🍃 Jain Available</span>' : '') +
                 '</div>' +
               '</div>' +
 
